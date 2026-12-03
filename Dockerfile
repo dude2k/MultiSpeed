@@ -108,7 +108,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
       -o /out/multispeed \
       ./cmd/multispeed
 
-FROM debian:${DEBIAN_RELEASE}-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc AS runtime
+FROM debian:${DEBIAN_RELEASE}-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS runtime
 ARG VERSION=dev
 ARG VCS_REF=unknown
 ARG BUILD_DATE=unknown
@@ -130,7 +130,10 @@ LABEL org.opencontainers.image.title="MultiSpeed" \
 
 RUN set -eux; \
     apt-get update; \
-    apt-get install --yes --no-install-recommends apt libapt-pkg6.0 ca-certificates iproute2 libpcre2-8-0 perl-base tzdata; \
+    apt-get install --yes --no-install-recommends \
+      apt ca-certificates iproute2 libapt-pkg6.0 \
+      libpam-modules libpam-modules-bin libpam-runtime libpam0g \
+      libpcre2-8-0 libzstd1 perl-base tzdata zlib1g; \
     rm -rf /var/lib/apt/lists/*; \
     groupadd --system --gid 10001 multispeed; \
     useradd --system --uid 10001 --gid multispeed --home-dir /nonexistent --shell /usr/sbin/nologin multispeed; \

@@ -9,6 +9,7 @@ All notable changes to MultiSpeed are documented here. The project follows [Sema
 ### Security
 
 - Pin the build-time `cross-spawn` dependency to 7.1.0 and update `minimatch` to 11.0.10 to address command-injection, pattern-escaping, and memory-exhaustion advisories in the frontend toolchain.
+- Refresh the pinned Debian runtime image and install the patched PAM, Zstandard, and zlib packages to resolve the container scan findings.
 
 ### Changed
 
