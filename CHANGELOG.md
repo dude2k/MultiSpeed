@@ -4,6 +4,21 @@ All notable changes to MultiSpeed are documented here. The project follows [Sema
 
 ## [Unreleased]
 
+## [1.2.5] - 2026-12-03
+
+### Security
+
+- Pin the build-time `cross-spawn` dependency to 7.1.0 and update `minimatch` to 11.0.10 to address command-injection, pattern-escaping, and memory-exhaustion advisories in the frontend toolchain.
+
+### Changed
+
+- Consolidate the pending frontend, SQLite 1.62.0, and GitHub Actions updates, including `@hookform/resolvers` 7.0.6, jsdom 31.0.0, Vite 8.4.0, and Vitest 5.1.2.
+- Regenerate the embedded frontend and synchronize the application and OpenAPI version metadata.
+
+### Fixed
+
+- Replace the deprecated ECharts `containLabel` setting with the corresponding outer-bounds options on the dashboard, statistics, and comparison pages, restoring compatibility with the updated lint checks while retaining space for axis labels.
+
 ## [1.2.4] - 2026-11-12
 
 ### Changed
@@ -164,7 +179,8 @@ All notable changes to MultiSpeed are documented here. The project follows [Sema
 - Non-root read-only container with all capabilities dropped and `no-new-privileges`.
 - Ookla Speedtest CLI is never downloaded or redistributed by the project image; in-app acceptance remains separate from installation and licensing permission.
 
-[Unreleased]: https://github.com/dude2k/MultiSpeed/compare/v1.2.4...HEAD
+[Unreleased]: https://github.com/dude2k/MultiSpeed/compare/v1.2.5...HEAD
+[1.2.5]: https://github.com/dude2k/MultiSpeed/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/dude2k/MultiSpeed/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/dude2k/MultiSpeed/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/dude2k/MultiSpeed/compare/v1.2.1...v1.2.2
