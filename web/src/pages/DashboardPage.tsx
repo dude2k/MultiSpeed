@@ -173,7 +173,7 @@ export function throughputOption(series: StatisticsResponse['series'], tasks: Ta
   return {
     tooltip: { trigger: 'axis', backgroundColor: 'rgba(8,17,31,.94)', borderColor: 'rgba(148,163,184,.22)', textStyle: { color: '#e2e8f0', fontSize: 11 }, valueFormatter: (value) => formatBitrate(Number(Array.isArray(value) ? value[1] : value)) },
     legend: { right: 0, top: 0, type: 'scroll', textStyle: { color: text, fontSize: 10 } },
-    grid: { left: 8, right: 12, top: 38, bottom: 8, containLabel: true },
+    grid: { left: 8, right: 12, top: 38, bottom: 8, outerBoundsMode: 'same', outerBoundsContain: 'axisLabel' },
     xAxis: { type: 'time', axisLabel: { color: text, fontSize: 10, hideOverlap: true, formatter: (value: number) => formatDateTime(new Date(value).toISOString()) }, axisLine: { lineStyle: { color: grid } }, axisTick: { show: false } },
     yAxis: { type: 'value', axisLabel: { color: text, fontSize: 10, formatter: (value: number) => formatBitrate(value, true) }, splitLine: { lineStyle: { color: grid } } },
     series: chartSeries,
