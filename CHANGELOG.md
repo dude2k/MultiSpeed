@@ -9,6 +9,12 @@ All notable changes to MultiSpeed are documented here. The project follows [Sema
 ### Security
 
 - Build MultiSpeed and the bundled LibreSpeed CLI with Go 1.26.12 to address Go standard-library security advisories. Use the same toolchain for CI, security scans, and end-to-end testing.
+- Pin the frontend toolchain's `cross-spawn` dependency to 7.1.1 to address CVE-2026-137197.
+- Install the patched Debian glibc and util-linux packages in the runtime image to address CVE-2026-136270 and CVE-2026-53613.
+
+### Changed
+
+- Update SQLite to 1.64.0, refresh the frontend dependencies and embedded assets, and update the pinned Node.js setup and CodeQL actions.
 
 ## [1.2.5] - 2026-12-03
 

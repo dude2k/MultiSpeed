@@ -131,9 +131,10 @@ LABEL org.opencontainers.image.title="MultiSpeed" \
 RUN set -eux; \
     apt-get update; \
     apt-get install --yes --no-install-recommends \
-      apt ca-certificates iproute2 libapt-pkg6.0 \
-      libpam-modules libpam-modules-bin libpam-runtime libpam0g \
-      libpcre2-8-0 libzstd1 perl-base tzdata zlib1g; \
+      apt bsdutils ca-certificates iproute2 libapt-pkg6.0 libblkid1 libc-bin libc6 \
+      libmount1 libpam-modules libpam-modules-bin libpam-runtime libpam0g \
+      libpcre2-8-0 libsmartcols1 libuuid1 libzstd1 mount perl-base tzdata \
+      util-linux util-linux-extra zlib1g; \
     rm -rf /var/lib/apt/lists/*; \
     groupadd --system --gid 10001 multispeed; \
     useradd --system --uid 10001 --gid multispeed --home-dir /nonexistent --shell /usr/sbin/nologin multispeed; \
