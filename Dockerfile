@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 ARG NODE_VERSION=24.22.1
-ARG GO_VERSION=1.26.11
+ARG GO_VERSION=1.26.12
 ARG DEBIAN_RELEASE=bookworm
 
 FROM node:${NODE_VERSION}-${DEBIAN_RELEASE}-slim@sha256:55fb5f5a527ea2c5c4a95f963e48ef90aa38c7b346054fdc8ee9957a2b55d205 AS frontend-build
@@ -21,7 +21,7 @@ RUN npm run build && \
       /out/dependency-licenses \
       /license-overrides/npm
 
-FROM golang:${GO_VERSION}-${DEBIAN_RELEASE}@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS librespeed-build
+FROM golang:${GO_VERSION}-${DEBIAN_RELEASE}@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS librespeed-build
 ARG LIBRESPEED_VERSION=v1.0.13
 ARG LIBRESPEED_PATCH_VERSION=multispeed.dns2.xnet062
 ARG LIBRESPEED_X_NET_VERSION=v0.62.0
@@ -78,7 +78,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     cd /out/source; \
     sha256sum "librespeed-cli-${LIBRESPEED_VERSION}-multispeed-corresponding-source.tar.gz" > "librespeed-cli-${LIBRESPEED_VERSION}-multispeed-corresponding-source.tar.gz.sha256"
 
-FROM golang:${GO_VERSION}-${DEBIAN_RELEASE}@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS backend-build
+FROM golang:${GO_VERSION}-${DEBIAN_RELEASE}@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS backend-build
 ARG VERSION=dev
 ARG VCS_REF=unknown
 ARG BUILD_DATE=unknown

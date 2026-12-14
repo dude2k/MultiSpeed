@@ -4,6 +4,12 @@ All notable changes to MultiSpeed are documented here. The project follows [Sema
 
 ## [Unreleased]
 
+## [1.2.6] - 2026-12-14
+
+### Security
+
+- Build MultiSpeed and the bundled LibreSpeed CLI with Go 1.26.12 to address Go standard-library security advisories. Use the same toolchain for CI, security scans, and end-to-end testing.
+
 ## [1.2.5] - 2026-12-03
 
 ### Security
@@ -180,7 +186,8 @@ All notable changes to MultiSpeed are documented here. The project follows [Sema
 - Non-root read-only container with all capabilities dropped and `no-new-privileges`.
 - Ookla Speedtest CLI is never downloaded or redistributed by the project image; in-app acceptance remains separate from installation and licensing permission.
 
-[Unreleased]: https://github.com/dude2k/MultiSpeed/compare/v1.2.5...HEAD
+[Unreleased]: https://github.com/dude2k/MultiSpeed/compare/v1.2.6...HEAD
+[1.2.6]: https://github.com/dude2k/MultiSpeed/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/dude2k/MultiSpeed/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/dude2k/MultiSpeed/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/dude2k/MultiSpeed/compare/v1.2.2...v1.2.3
