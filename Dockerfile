@@ -23,8 +23,8 @@ RUN npm run build && \
 
 FROM golang:${GO_VERSION}-${DEBIAN_RELEASE}@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS librespeed-build
 ARG LIBRESPEED_VERSION=v1.0.13
-ARG LIBRESPEED_PATCH_VERSION=multispeed.dns2.xnet062
-ARG LIBRESPEED_X_NET_VERSION=v0.62.0
+ARG LIBRESPEED_PATCH_VERSION=multispeed.dns2.xnet064
+ARG LIBRESPEED_X_NET_VERSION=v0.64.0
 ARG BUILD_DATE=unknown
 ENV CGO_ENABLED=0 \
     GOOS=linux \
@@ -113,8 +113,8 @@ ARG VERSION=dev
 ARG VCS_REF=unknown
 ARG BUILD_DATE=unknown
 ARG LIBRESPEED_VERSION=v1.0.13
-ARG LIBRESPEED_PATCH_VERSION=multispeed.dns2.xnet062
-ARG LIBRESPEED_X_NET_VERSION=v0.62.0
+ARG LIBRESPEED_PATCH_VERSION=multispeed.dns2.xnet064
+ARG LIBRESPEED_X_NET_VERSION=v0.64.0
 
 LABEL org.opencontainers.image.title="MultiSpeed" \
       org.opencontainers.image.description="Production-ready multi-WAN speed-test monitor" \
@@ -133,7 +133,7 @@ RUN set -eux; \
     apt-get install --yes --no-install-recommends \
       apt bsdutils ca-certificates iproute2 libapt-pkg6.0 libblkid1 libc-bin libc6 \
       libmount1 libpam-modules libpam-modules-bin libpam-runtime libpam0g \
-      libpcre2-8-0 libsmartcols1 libuuid1 libzstd1 mount perl-base tzdata \
+      libpcre2-8-0 libsmartcols1 libuuid1 libzstd1 login mount passwd perl-base tzdata \
       util-linux util-linux-extra zlib1g; \
     rm -rf /var/lib/apt/lists/*; \
     groupadd --system --gid 10001 multispeed; \

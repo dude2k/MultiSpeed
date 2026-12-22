@@ -90,7 +90,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "${HEAD_SHA}"
           test -f .dependabot-frontend-dist/index.html
           test -z "$(find .dependabot-frontend-dist -type l -print -quit)"
-          rsync --archive --delete .dependabot-frontend-dist/ internal/frontend/dist/
+          # Content hashes in index.html can change without changing its size or timestamp.
+          rsync --archive --checksum --delete .dependabot-frontend-dist/ internal/frontend/dist/
           mapfile -t changed < <(
             {
               git diff --name-only -- internal/frontend/dist
