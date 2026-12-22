@@ -4,6 +4,22 @@ All notable changes to MultiSpeed are documented here. The project follows [Sema
 
 ## [Unreleased]
 
+## [1.2.7] - 2026-12-22
+
+### Security
+
+- Update the bundled LibreSpeed CLI to `golang.org/x/net` v0.64.0 for CVE-2026-97044 and CVE-2026-97047. Custom CLI builds now need the `+multispeed.dns2.xnet064` compatibility marker.
+- Update the Debian `login` and `passwd` packages in the runtime image for CVE-2026-150246.
+- Update the frontend development tools to `semver` 6.3.2 and 7.8.6 for GHSA-rfgr-cjwv-66j6.
+
+### Fixed
+
+- Compare frontend files by checksum when refreshing Dependabot builds so that the embedded page always references the current JavaScript files.
+
+### Changed
+
+- Refresh 18 frontend dependencies, rebuild the embedded assets, and update the pinned CodeQL actions.
+
 ## [1.2.6] - 2026-12-14
 
 ### Security
@@ -192,7 +208,8 @@ All notable changes to MultiSpeed are documented here. The project follows [Sema
 - Non-root read-only container with all capabilities dropped and `no-new-privileges`.
 - Ookla Speedtest CLI is never downloaded or redistributed by the project image; in-app acceptance remains separate from installation and licensing permission.
 
-[Unreleased]: https://github.com/dude2k/MultiSpeed/compare/v1.2.6...HEAD
+[Unreleased]: https://github.com/dude2k/MultiSpeed/compare/v1.2.7...HEAD
+[1.2.7]: https://github.com/dude2k/MultiSpeed/compare/v1.2.6...v1.2.7
 [1.2.6]: https://github.com/dude2k/MultiSpeed/compare/v1.2.5...v1.2.6
 [1.2.5]: https://github.com/dude2k/MultiSpeed/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/dude2k/MultiSpeed/compare/v1.2.3...v1.2.4
